@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Tansu! — Pixel Edamame Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #1b1633;
+      --bg-bottom: #2f2454;
+      --card-bg: #fff8e7;
+      --ink: #221b38;
+      --accent-green: #6cc24a;
+      --accent-green-dark: #3f8528;
+      --accent-pink: #ff6b9d;
+      --accent-gold: #ffd166;
+      --pixel-border: 4px solid #221b38;
+    }
+
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      font-family: 'Press Start 2P', monospace;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Pixel starfield */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff3b0;
+      box-shadow: 0 0 0 2px rgba(255, 243, 176, 0.25);
+      animation: twinkle 1.8s infinite steps(2);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(0.7); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(620px, 100%);
+      background: var(--card-bg);
+      border: var(--pixel-border);
+      box-shadow:
+        0 0 0 4px var(--accent-gold),
+        10px 10px 0 0 rgba(0, 0, 0, 0.45);
+      padding: 26px 22px 28px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-pink);
+      color: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 7px 12px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(18px, 4vw, 28px);
+      line-height: 1.4;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--accent-gold);
+    }
+
+    .subtitle {
+      font-family: 'VT323', monospace;
+      font-size: 24px;
+      margin: 0 0 20px;
+      color: #4f4273;
+    }
+
+    .stage {
+      background: #d8f3dc;
+      border: 4px solid var(--ink);
+      box-shadow: inset 0 -6px 0 #95d5b2;
+      padding: 18px 12px;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .edamame-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      transition: transform 0.12s steps(2);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edamame-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .edamame-btn:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .tap-hint {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--accent-green-dark);
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 5px 8px;
+    }
+
+    .prayer-box {
+      background: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(34, 27, 56, 0.18);
+      padding: 16px;
+      text-align: left;
+      margin-bottom: 18px;
+      min-height: 120px;
+    }
+
+    .prayer-label {
+      font-size: 10px;
+      color: var(--accent-green-dark);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prayer-text {
+      font-family: 'VT323', monospace;
+      font-size: 25px;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button.pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 12px 14px;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--accent-gold);
+      transition: transform 0.08s steps(2);
+    }
+
+    button.pixel-btn.green {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    button.pixel-btn.pink {
+      background: var(--accent-pink);
+      color: #fff;
+    }
+
+    button.pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      color: #6b5d8f;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -16px;
+      z-index: 10;
+      border: 2px solid var(--ink);
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+
+    .bounce-pop {
+      animation: pop 0.35s steps(3);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <main class="card">
+    <div class="badge">LEVEL UP! • TANSU EDITION</div>
+    <h1>HAPPY BIRTHDAY, TANSU!</h1>
+    <p class="subtitle">Kado pixel edamame buat hari spesialmu ✨</p>
+
+    <section class="stage">
+      <button class="edamame-btn" id="edamameBtn" type="button" aria-label="Klik kacang edamame untuk doa baru">
+        <!-- SVG Pixel Art Kacang Edamame (3 butir dalam polong + wajah imut) -->
+        <svg id="edamameSvg" width="230" height="125" viewBox="0 0 46 25" shape-rendering="crispEdges">
+          <!-- Bayangan -->
+          <rect x="9" y="22" width="28" height="2" fill="#74c69d" />
+
+          <!-- Polong luar (hijau tua & terang) -->
+          <rect x="8" y="6" width="30" height="13" fill="#2d6a4f" />
+          <rect x="6" y="9" width="2" height="7" fill="#2d6a4f" />
+          <rect x="38" y="9" width="2" height="7" fill="#2d6a4f" />
+          <rect x="4" y="11" width="2" height="3" fill="#2d6a4f" />
+          <rect x="40" y="11" width="2" height="3" fill="#2d6a4f" />
+
+          <!-- Daging polong hijau muda -->
+          <rect x="9" y="7" width="28" height="11" fill="#74c69d" />
+          <rect x="7" y="10" width="2" height="5" fill="#74c69d" />
+          <rect x="37" y="10" width="2" height="5" fill="#74c69d" />
+
+          <!-- Highlight polong -->
+          <rect x="11" y="8" width="24" height="2" fill="#b7e4c7" />
+
+          <!-- Kacang 1 -->
+          <rect x="11" y="10" width="6" height="6" fill="#52b788" />
+          <rect x="12" y="11" width="4" height="4" fill="#95d5b2" />
+          <rect x="12" y="11" width="2" height="1" fill="#ffffff" />
+
+          <!-- Kacang 2 (tengah, dengan wajah pixel) -->
+          <rect x="20" y="9" width="7" height="8" fill="#40916c" />
+          <rect x="21" y="10" width="5" height="6" fill="#b7e4c7" />
+          <!-- Mata -->
+          <rect x="22" y="12" width="1" height="2" fill="#221b38" />
+          <rect x="25" y="12" width="1" height="2" fill="#221b38" />
+          <!-- Pipi -->
+          <rect x="21" y="14" width="1" height="1" fill="#ff6b9d" />
+          <rect x="26" y="14" width="1" height="1" fill="#ff6b9d" />
+          <!-- Senyum -->
+          <rect x="23" y="14" width="2" height="1" fill="#221b38" />
+
+          <!-- Kacang 3 -->
+          <rect x="30" y="10" width="6" height="6" fill="#52b788" />
+          <rect x="31" y="11" width="4" height="4" fill="#95d5b2" />
+          <rect x="31" y="11" width="2" height="1" fill="#ffffff" />
+
+          <!-- Kilau kecil di sekitar -->
+          <rect x="3" y="4" width="2" height="2" fill="#ffd166" />
+          <rect x="41" y="5" width="2" height="2" fill="#ff6b9d" />
+          <rect x="39" y="19" width="2" height="2" fill="#ffd166" />
+        </svg>
+        <span class="tap-hint">KLIK EDAMAME BUAT DOA</span>
+      </button>
+    </section>
+
+    <section class="prayer-box">
+      <div class="prayer-label">
+        <span id="prayerCounter">DOA #1 / 5</span>
+        <span>FOR TANSU</span>
+      </div>
+      <p class="prayer-text" id="prayerText">
+        Selamat ulang tahun, Tansu! Semoga sehat selalu, rezekinya lancar kayak kuah hangat, dan harimu penuh hal manis.
+      </p>
+    </section>
+
+    <div class="controls">
+      <button class="pixel-btn green" id="nextPrayerBtn" type="button">GANTI DOA</button>
+      <button class="pixel-btn pink" id="confettiBtn" type="button">KONFETI!</button>
+      <button class="pixel-btn" id="soundBtn" type="button">LAGU 8-BIT</button>
+    </div>
+
+    <p class="footer-note">Tip: Edit daftar doa di bagian <code>PRAYERS</code> biar makin personal.</p>
+  </main>
+
+  <script>
+    const PRAYERS = [
+      "Selamat ulang tahun, Tansu! Semoga sehat selalu, rezekinya lancar kayak kuah hangat, dan harimu penuh hal manis.",
+      "Semoga di umur yang baru ini semua target Tansu pelan-pelan tercapai tanpa bikin burnout. Tetap tumbuh jadi versi terbaikmu!",
+      "Didoakan selalu dikelilingi orang-orang baik, hati yang tenang, dan banyak alasan buat ketawa lepas.",
+      "Semoga langkah Tansu selalu dimudahkan, ide-idenya nyala terus, dan selalu ada rezeki tak terduga.",
+      "Kacang edamame aja setia di polongnya—semoga kebahagiaan juga selalu nempel sama Tansu ke mana pun pergi!"
+    ];
+
+    let currentIdx = 0;
+    const prayerText = document.getElementById("prayerText");
+    const prayerCounter = document.getElementById("prayerCounter");
+    const edamameSvg = document.getElementById("edamameSvg");
+
+    function showPrayer(idx) {
+      currentIdx = (idx + PRAYERS.length) % PRAYERS.length;
+      prayerText.textContent = PRAYERS[currentIdx];
+      prayerCounter.textContent = `DOA #${currentIdx + 1} / ${PRAYERS.length}`;
+      edamameSvg.classList.remove("bounce-pop");
+      void edamameSvg.offsetWidth;
+      edamameSvg.classList.add("bounce-pop");
+      spawnConfetti(14);
+    }
+
+    function spawnConfetti(count = 36) {
+      const colors = ["#6cc24a", "#ff6b9d", "#ffd166", "#74c69d", "#9bf6ff"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (1.8 + Math.random() * 2.2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.35) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    // Bintang latar pixel
+    const starsWrap = document.getElementById("stars");
+    for (let i = 0; i < 28; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = (Math.random() * 2) + "s";
+      starsWrap.appendChild(star);
+    }
+
+    // Melodi 8-bit sederhana (Happy Birthday vibe)
+    function playChiptune() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = [
+        [392, 0.18], [392, 0.18], [440, 0.35], [392, 0.35], [523.25, 0.35], [493.88, 0.65],
+        [392, 0.18], [392, 0.18], [440, 0.35], [392, 0.35], [587.33, 0.35], [523.25, 0.65]
+      ];
+      let t = ctx.currentTime;
+      for (const [freq, dur] of notes) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.05, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+        t += dur + 0.04;
+      }
+    }
+
+    document.getElementById("edamameBtn").addEventListener("click", () => {
+      showPrayer(currentIdx + 1);
+      playChiptune();
+    });
+    document.getElementById("nextPrayerBtn").addEventListener("click", () => showPrayer(currentIdx + 1));
+    document.getElementById("confettiBtn").addEventListener("click", () => spawnConfetti(45));
+    document.getElementById("soundBtn").addEventListener("click", playChiptune);
+
+    // Konfeti pembuka pelan
+    spawnConfetti(20);
+  </script>
+</body>
+</html>
